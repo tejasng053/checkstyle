@@ -89,14 +89,9 @@ public class BaseCellEditor implements CellEditor {
      * @see EventListenerList
      */
     protected void fireEditingStopped() {
-        // Guaranteed to return a non-null array
-        final Object[] listeners = listenerList.getListenerList();
-        // Process the listeners last to first, notifying
-        // those that are interested in this event
-        for (int index = listeners.length - 2; index >= 0; index -= 2) {
-            if (listeners[index] == CellEditorListener.class) {
-                ((CellEditorListener) listeners[index + 1]).editingStopped(new ChangeEvent(this));
-            }
+        // Listeners are returned last to first
+        for (CellEditorListener listener : listenerList.getListeners(CellEditorListener.class)) {
+            listener.editingStopped(new ChangeEvent(this));
         }
     }
 
@@ -106,14 +101,9 @@ public class BaseCellEditor implements CellEditor {
      * @see EventListenerList
      */
     protected void fireEditingCanceled() {
-        // Guaranteed to return a non-null array
-        final Object[] listeners = listenerList.getListenerList();
-        // Process the listeners last to first, notifying
-        // those that are interested in this event
-        for (int index = listeners.length - 2; index >= 0; index -= 2) {
-            if (listeners[index] == CellEditorListener.class) {
-                ((CellEditorListener) listeners[index + 1]).editingCanceled(new ChangeEvent(this));
-            }
+        // Listeners are returned last to first
+        for (CellEditorListener listener : listenerList.getListeners(CellEditorListener.class)) {
+            listener.editingCanceled(new ChangeEvent(this));
         }
     }
 

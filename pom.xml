@@ -1229,7 +1229,6 @@
                       com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocMethodCheck.RegularClass
                     </exclude>
                     <!-- Swing related classes -->
-                    <exclude>com.puppycrawl.tools.checkstyle.gui.BaseCellEditor</exclude>
                     <exclude>
                              com.puppycrawl.tools.checkstyle.gui.ListToTreeSelectionModelWrapper
                     </exclude>
@@ -1256,24 +1255,6 @@
                       <counter>BRANCH</counter>
                       <value>COVEREDRATIO</value>
                       <minimum>1.00</minimum>
-                    </limit>
-                  </limits>
-                </rule>
-                <rule>
-                  <element>CLASS</element>
-                  <includes>
-                    <include>com.puppycrawl.tools.checkstyle.gui.BaseCellEditor</include>
-                  </includes>
-                  <limits>
-                    <limit>
-                      <counter>LINE</counter>
-                      <value>COVEREDRATIO</value>
-                      <minimum>0.76</minimum>
-                    </limit>
-                    <limit>
-                      <counter>BRANCH</counter>
-                      <value>COVEREDRATIO</value>
-                      <minimum>0.75</minimum>
                     </limit>
                   </limits>
                 </rule>
