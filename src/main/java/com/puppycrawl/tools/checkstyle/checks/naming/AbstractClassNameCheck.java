@@ -25,6 +25,7 @@ import com.puppycrawl.tools.checkstyle.StatelessCheck;
 import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 
 /**
  * <div>
@@ -134,8 +135,10 @@ public final class AbstractClassNameCheck extends AbstractCheck {
      * @param ast class definition for check.
      */
     private void visitClassDef(DetailAST ast) {
+        // The grammar rule classDeclaration requires an identifier after the "class" keyword,
+        // so CLASS_DEF always has an IDENT child.
         final String className =
-            ast.findFirstToken(TokenTypes.IDENT).getText();
+            NullUtil.notNull(ast.findFirstToken(TokenTypes.IDENT)).getText();
         if (isAbstract(ast)) {
             // if class has abstract modifier
             if (!ignoreName && !isMatchingClassName(className)) {
@@ -154,10 +157,11 @@ public final class AbstractClassNameCheck extends AbstractCheck {
      * @return true if a given class declared as abstract.
      */
     private static boolean isAbstract(DetailAST ast) {
-        final DetailAST abstractAST = ast.findFirstToken(TokenTypes.MODIFIERS)
-            .findFirstToken(TokenTypes.ABSTRACT);
+        // JavaAstVisitor adds a MODIFIERS child to every type declaration,
+        // it is empty when the class has no modifiers.
+        final DetailAST modifiers = NullUtil.notNull(ast.findFirstToken(TokenTypes.MODIFIERS));
 
-        return abstractAST != null;
+        return modifiers.findFirstToken(TokenTypes.ABSTRACT) != null;
     }
 
     /**

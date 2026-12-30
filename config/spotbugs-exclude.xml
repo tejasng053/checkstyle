@@ -1172,13 +1172,6 @@
         </Or>
       </And>
       <And>
-        <Class name="com.puppycrawl.tools.checkstyle.checks.naming.AbstractClassNameCheck"/>
-        <Or>
-          <Method name="isAbstract"/>
-          <Method name="visitClassDef"/>
-        </Or>
-      </And>
-      <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.naming.AbstractNameCheck"/>
         <Or>
           <Method name="visitToken"/>
