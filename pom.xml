@@ -1230,9 +1230,6 @@
                     </exclude>
                     <!-- Swing related classes -->
                     <exclude>com.puppycrawl.tools.checkstyle.gui.BaseCellEditor</exclude>
-                    <exclude>
-                             com.puppycrawl.tools.checkstyle.gui.ListToTreeSelectionModelWrapper
-                    </exclude>
                     <exclude>com.puppycrawl.tools.checkstyle.gui.ParseTreeTableModel</exclude>
                     <exclude>com.puppycrawl.tools.checkstyle.gui.TreeTable</exclude>
                     <exclude>
@@ -1274,26 +1271,6 @@
                       <counter>BRANCH</counter>
                       <value>COVEREDRATIO</value>
                       <minimum>0.75</minimum>
-                    </limit>
-                  </limits>
-                </rule>
-                <rule>
-                  <element>CLASS</element>
-                  <includes>
-                    <include>
-                      com.puppycrawl.tools.checkstyle.gui.ListToTreeSelectionModelWrapper
-                    </include>
-                  </includes>
-                  <limits>
-                    <limit>
-                      <counter>LINE</counter>
-                      <value>COVEREDRATIO</value>
-                      <minimum>0.74</minimum>
-                    </limit>
-                    <limit>
-                      <counter>BRANCH</counter>
-                      <value>COVEREDRATIO</value>
-                      <minimum>0.35</minimum>
                     </limit>
                   </limits>
                 </rule>

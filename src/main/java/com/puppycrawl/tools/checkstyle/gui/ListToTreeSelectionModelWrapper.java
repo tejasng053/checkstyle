@@ -101,7 +101,7 @@ public final class ListToTreeSelectionModelWrapper extends DefaultTreeSelectionM
                 final int max = listSelectionModel.getMaxSelectionIndex();
 
                 clearSelection();
-                if (min != -1 && max != -1) {
+                if (min != -1) {
                     for (int counter = min; counter <= max; counter++) {
                         updateSelectedPathIfRowIsSelected(counter);
                     }
