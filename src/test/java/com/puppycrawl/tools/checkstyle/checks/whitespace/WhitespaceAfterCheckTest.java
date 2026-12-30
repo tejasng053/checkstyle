@@ -479,6 +479,23 @@ public class WhitespaceAfterCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testWhitespaceAfterMultipleAnnotations() throws Exception {
+        final String[] expected = {
+            "15:30: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, "B"),
+            "20:35: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, ")"),
+            "23:27: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, "A"),
+            "23:29: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, "B"),
+            "28:27: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, "A"),
+            "31:70: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, "B"),
+            "34:44: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, "B"),
+            "37:16: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, "B"),
+            "40:24: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, ")"),
+        };
+        verifyWithInlineConfigParser(
+            getPath("InputWhitespaceAfterMultipleAnnotations.java"), expected);
+    }
+
+    @Test
     public void testWhitespaceAfterAnnotationInPackageFile() throws Exception {
         final String[] expected = {
             "9:21: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, ")"),

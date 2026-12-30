@@ -24,6 +24,7 @@ import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
+import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
 
 /**
  * <div>
@@ -131,17 +132,7 @@ public class WhitespaceAfterCheck extends AbstractCheck {
             }
         }
         else if (type == TokenTypes.ANNOTATIONS) {
-            if (ast.getFirstChild() != null) {
-                DetailAST targetAST = ast.getFirstChild().getLastChild();
-                if (targetAST.getType() == TokenTypes.DOT) {
-                    targetAST = targetAST.getLastChild();
-                }
-                final int[] line = getLineCodePoints(targetAST.getLineNo() - 1);
-                if (!isFollowedByWhitespace(targetAST, line)) {
-                    final Object[] message = {targetAST.getText()};
-                    log(targetAST, MSG_WS_NOT_FOLLOWED, message);
-                }
-            }
+            TokenUtil.forEachChild(ast, TokenTypes.ANNOTATION, this::checkAnnotation);
         }
         else if (type == TokenTypes.SINGLE_LINE_COMMENT) {
             if (!isCommentFollowedByWhitespace(ast)) {
@@ -154,6 +145,22 @@ public class WhitespaceAfterCheck extends AbstractCheck {
                 final Object[] message = {ast.getText()};
                 log(ast, MSG_WS_NOT_FOLLOWED, message);
             }
+        }
+    }
+
+    /**
+     * Logs a violation if the annotation is not followed by whitespace.
+     *
+     * @param annotation AST token representing the annotation.
+     */
+    private void checkAnnotation(DetailAST annotation) {
+        DetailAST targetAST = annotation.getLastChild();
+        if (targetAST.getType() == TokenTypes.DOT) {
+            targetAST = targetAST.getLastChild();
+        }
+        final int[] line = getLineCodePoints(targetAST.getLineNo() - 1);
+        if (!isFollowedByWhitespace(targetAST, line)) {
+            log(targetAST, MSG_WS_NOT_FOLLOWED, targetAST.getText());
         }
     }
 

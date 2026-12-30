@@ -58,4 +58,10 @@ public class InputFormattedNoWhitespaceBeforeEllipsis {
   void test13(@NonNull String[] @B ... arg) {}
 
   void test14(String[] @B ... arg) {}
+
+  void test15(String @B @C ... arg) {}
+
+  void test16(String @B @C ... arg) {}
+
+  void test17(String @B @Size(max = 10) ... arg) {}
 }
