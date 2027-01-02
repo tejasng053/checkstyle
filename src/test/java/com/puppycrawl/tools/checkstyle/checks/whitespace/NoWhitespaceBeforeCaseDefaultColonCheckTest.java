@@ -114,4 +114,17 @@ public class NoWhitespaceBeforeCaseDefaultColonCheckTest
                 expected);
     }
 
+    @Test
+    public void testSupplementaryCharacters() throws Exception {
+        final String[] expected = {
+            "17:22: " + getCheckMessage(MSG_KEY, ":"),
+            "21:24: " + getCheckMessage(MSG_KEY, ":"),
+            "25:22: " + getCheckMessage(MSG_KEY, ":"),
+            "36:22: " + getCheckMessage(MSG_KEY, ":"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputNoWhitespaceBeforeCaseDefaultColonSupplementaryCharacters.java"),
+                expected);
+    }
+
 }
