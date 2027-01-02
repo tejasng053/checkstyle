@@ -89,6 +89,29 @@ public class SlistHandler extends BlockParentHandler {
     }
 
     @Override
+    protected IndentLevel getIndentImpl() {
+        IndentLevel indent = super.getIndentImpl();
+        if (isDoubleBraceInitialization()) {
+            indent = IndentLevel.addAcceptable(indent, getLineStart(getMainAst()));
+        }
+        return indent;
+    }
+
+    /**
+     * Checks if the block is an initializer which starts on the same line as the body
+     * of the anonymous class it belongs to.
+     *
+     * @return true if the block is a double-brace initialization, false otherwise
+     */
+    private boolean isDoubleBraceInitialization() {
+        final DetailAST parentNode = getMainAst().getParent();
+        final DetailAST classBody = parentNode.getParent();
+        return parentNode.getType() == TokenTypes.INSTANCE_INIT
+            && classBody.getParent().getType() == TokenTypes.LITERAL_NEW
+            && TokenUtil.areOnSameLine(getMainAst(), classBody);
+    }
+
+    @Override
     protected DetailAST getListChild() {
         return getMainAst();
     }
